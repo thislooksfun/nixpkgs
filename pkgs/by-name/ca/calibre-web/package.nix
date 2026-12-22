@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "calibre-web";
-  version = "0.6.27";
+  version = "0.6.28";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "janeczku";
     repo = "calibre-web";
     tag = finalAttrs.version;
-    hash = "sha256-ULUEQ35R+jI0nCrwYkTvmaUqpi1a/Sjvs5kWHYfTTWY=";
+    hash = "sha256-OMn2DejOvx2Mf4j+U33DG5YdkL0irUpEcJ8VTTEk+dY=";
   };
 
   patches = [
@@ -52,11 +52,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     flask-httpauth
     flask-limiter
     flask-principal
+    flask-themes2
     flask-wtf
     iso-639
     lxml
-    netifaces-plus
     nh3
+    psutil
     pycountry
     pypdf
     python-magic
@@ -107,6 +108,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ];
 
     metadata = with python3Packages; [
+      beautifulsoup4
       faust-cchardet
       html2text
       markdown2
@@ -126,7 +128,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "apscheduler"
-    "bleach"
     "certifi"
     "chardet"
     "cryptography"
@@ -138,6 +139,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "requests"
     "tornado"
     "unidecode"
+    "urllib3"
     "wand"
   ];
 
