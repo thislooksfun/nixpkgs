@@ -19,6 +19,15 @@ let
     else
       cfg.package;
 
+  logLevel =
+    {
+      debug = 10;
+      info = 20;
+      warning = 30;
+      error = 40;
+    }
+    .${cfg.options.logLevel} or null;
+
   inherit (lib)
     concatStringsSep
     mkEnableOption
@@ -123,6 +132,22 @@ in
           '';
         };
 
+        logLevel = mkOption {
+          type = types.nullOr (
+            types.enum [
+              "debug"
+              "info"
+              "warning"
+              "error"
+            ]
+          );
+          default = null;
+          description = ''
+            Log level
+          '';
+          example = "info";
+        };
+
         reverseProxyAuth = {
           enable = mkOption {
             type = types.bool;
@@ -180,6 +205,9 @@ in
           ]
           ++ optional cfg.options.enableKepubify "config_kepubifypath = '${pkgs.kepubify}/bin/kepubify'"
           ++ optional cfg.options.enableKoboSync "config_kobo_sync = 1"
+          ++ optional (
+            logLevel != null
+          ) "config_log_level = '${toString logLevel}'"
         );
       in
       {
